@@ -1,0 +1,152 @@
+{
+  "raw_shape": {
+    "rows": 84960,
+    "columns": 28
+  },
+  "cleaned_shape": {
+    "rows": 84960,
+    "columns": 29
+  },
+  "duplicate_rows_removed": 0,
+  "missing_values_before": {
+    "record_id": 0,
+    "timestamp": 0,
+    "date": 0,
+    "day_of_week": 0,
+    "hour": 0,
+    "is_weekend_or_holiday": 0,
+    "route_id": 0,
+    "origin": 0,
+    "destination": 0,
+    "origin_zone": 0,
+    "destination_zone": 0,
+    "straight_line_km": 0,
+    "road_distance_km": 0,
+    "lanes": 0,
+    "road_capacity_vph": 0,
+    "free_flow_speed_kmph": 0,
+    "traffic_volume_vph": 0,
+    "volume_capacity_ratio": 0,
+    "weather": 0,
+    "rainfall_mm": 0,
+    "roadwork": 0,
+    "incident_count": 0,
+    "avg_speed_kmph": 0,
+    "travel_time_min": 0,
+    "free_flow_time_min": 0,
+    "travel_time_index": 0,
+    "delay_min": 0,
+    "congestion_level": 0
+  },
+  "missing_values_after": {
+    "record_id": 0,
+    "timestamp": 0,
+    "date": 0,
+    "day_of_week": 0,
+    "hour": 0,
+    "is_weekend_or_holiday": 0,
+    "route_id": 0,
+    "origin": 0,
+    "destination": 0,
+    "origin_zone": 0,
+    "destination_zone": 0,
+    "straight_line_km": 0,
+    "road_distance_km": 0,
+    "lanes": 0,
+    "road_capacity_vph": 0,
+    "free_flow_speed_kmph": 0,
+    "traffic_volume_vph": 0,
+    "volume_capacity_ratio": 0,
+    "weather": 0,
+    "rainfall_mm": 0,
+    "roadwork": 0,
+    "incident_count": 0,
+    "avg_speed_kmph": 0,
+    "travel_time_min": 0,
+    "free_flow_time_min": 0,
+    "travel_time_index": 0,
+    "delay_min": 0,
+    "congestion_level": 0,
+    "congestion_target": 0
+  },
+  "invalid_values_cleaned": {
+    "is_weekend_or_holiday": 1,
+    "invalid_timestamps": 0,
+    "negative_numerics": {}
+  },
+  "outlier_analysis": {
+    "traffic_volume_vph": {
+      "q1": 1995.0,
+      "q3": 4128.0,
+      "iqr": 2133.0,
+      "lower_bound": -1204.5,
+      "upper_bound": 7327.5,
+      "outlier_count": 7,
+      "outlier_pct": 0.01
+    },
+    "avg_speed_kmph": {
+      "q1": 16.0,
+      "q3": 30.1,
+      "iqr": 14.1,
+      "lower_bound": -5.15,
+      "upper_bound": 51.25,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "travel_time_min": {
+      "q1": 25.0,
+      "q3": 54.7,
+      "iqr": 29.7,
+      "lower_bound": -19.55,
+      "upper_bound": 99.25,
+      "outlier_count": 4330,
+      "outlier_pct": 5.1
+    },
+    "delay_min": {
+      "q1": 3.5,
+      "q3": 26.5,
+      "iqr": 23.0,
+      "lower_bound": -31.0,
+      "upper_bound": 61.0,
+      "outlier_count": 5059,
+      "outlier_pct": 5.95
+    },
+    "rainfall_mm": {
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "lower_bound": 0.0,
+      "upper_bound": 0.0,
+      "outlier_count": 13173,
+      "outlier_pct": 15.5
+    },
+    "travel_time_index": {
+      "q1": 1.16,
+      "q3": 2.24,
+      "iqr": 1.08,
+      "lower_bound": -0.46,
+      "upper_bound": 3.86,
+      "outlier_count": 1796,
+      "outlier_pct": 2.11
+    }
+  },
+  "date_range": {
+    "min": "2026-01-05T07:00:00",
+    "max": "2026-02-01T22:00:00",
+    "unique_days": 28,
+    "unique_timestamps": 168
+  },
+  "unique_routes": 3540,
+  "unique_locations": 60,
+  "has_coordinates": false,
+  "class_distribution": {
+    "Low": 32448,
+    "Moderate": 23294,
+    "Severe": 15294,
+    "High": 13924
+  },
+  "warnings": [
+    "Cleaned 1 invalid/blank value(s) in 'is_weekend_or_holiday' by deriving from day_of_week (Saturday/Sunday -> 1, else 0).",
+    "Dataset does not contain 'latitude' or 'longitude' columns. Map visualization uses reference Bengaluru locality coordinates for the 60 named junctions."
+  ]
+}

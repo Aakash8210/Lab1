@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart City Traffic Congestion Predictor — Bengaluru</title>
+    <!-- MANDATORY: Declare support for both light and dark themes to browser -->
+    <meta name="color-scheme" content="light dark" />
+    <!-- FOUC Prevention inline script -->
+    <script>
+      (function() {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = stored === "dark" || (!stored && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add("dark");
+            document.querySelector('meta[name="color-scheme"]').content = "dark";
+          } else {
+            document.documentElement.classList.remove("dark");
+            document.querySelector('meta[name="color-scheme"]').content = "light";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+  </head>
+  <body class="bg-[#F8FAFC] dark:bg-[#080C15] text-[#0F172A] dark:text-[#F8FAFC] antialiased selection:bg-blue-500/20 selection:text-blue-500">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

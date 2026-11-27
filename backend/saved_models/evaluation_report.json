@@ -1,0 +1,1949 @@
+{
+  "split_info": {
+    "strategy": "Chronological time-based split (no shuffling across time)",
+    "train_rows": 59303,
+    "val_rows": 12532,
+    "test_rows": 13125,
+    "train_period": "2026-01-05 07:00:00 to 2026-01-24 13:00:00",
+    "val_period": "2026-01-24 17:00:00 to 2026-01-28 17:00:00",
+    "test_period": "2026-01-28 19:00:00 to 2026-02-01 22:00:00"
+  },
+  "feature_count": 37,
+  "features": [
+    "hour",
+    "hour_sin",
+    "hour_cos",
+    "day_num",
+    "is_weekend_or_holiday",
+    "is_peak_hour",
+    "straight_line_km",
+    "road_distance_km",
+    "detour_ratio",
+    "lanes",
+    "road_capacity_vph",
+    "free_flow_speed_kmph",
+    "free_flow_time_min",
+    "traffic_volume_vph",
+    "volume_capacity_ratio",
+    "rainfall_mm",
+    "is_rainy",
+    "roadwork_flag",
+    "incident_count",
+    "hist_route_avg_vcr",
+    "hist_route_avg_speed",
+    "hist_origin_severe_rate",
+    "weather_Clear",
+    "weather_Overcast",
+    "weather_Windy",
+    "weather_Rain",
+    "weather_Fog",
+    "origin_zone_Central",
+    "origin_zone_East",
+    "origin_zone_North",
+    "origin_zone_South",
+    "origin_zone_West",
+    "dest_zone_Central",
+    "dest_zone_East",
+    "dest_zone_North",
+    "dest_zone_South",
+    "dest_zone_West"
+  ],
+  "classification": {
+    "xgboost": {
+      "model": "XGBoost Classifier",
+      "accuracy": 0.9025,
+      "precision_weighted": 0.903,
+      "recall_weighted": 0.9025,
+      "f1_weighted": 0.9026,
+      "f1_macro": 0.8839,
+      "confusion_matrix": {
+        "labels": [
+          "Low",
+          "Moderate",
+          "High",
+          "Severe"
+        ],
+        "matrix": [
+          [
+            5354,
+            365,
+            0,
+            0
+          ],
+          [
+            283,
+            3397,
+            72,
+            0
+          ],
+          [
+            0,
+            92,
+            1576,
+            210
+          ],
+          [
+            0,
+            0,
+            258,
+            1518
+          ]
+        ]
+      },
+      "per_class": {
+        "Low": {
+          "precision": 0.9498,
+          "recall": 0.9362,
+          "f1_score": 0.9429,
+          "support": 5719
+        },
+        "Moderate": {
+          "precision": 0.8814,
+          "recall": 0.9054,
+          "f1_score": 0.8932,
+          "support": 3752
+        },
+        "High": {
+          "precision": 0.8269,
+          "recall": 0.8392,
+          "f1_score": 0.833,
+          "support": 1878
+        },
+        "Severe": {
+          "precision": 0.8785,
+          "recall": 0.8547,
+          "f1_score": 0.8664,
+          "support": 1776
+        }
+      }
+    },
+    "random_forest": {
+      "model": "Random Forest Classifier",
+      "accuracy": 0.9028,
+      "precision_weighted": 0.9036,
+      "recall_weighted": 0.9028,
+      "f1_weighted": 0.903,
+      "f1_macro": 0.8838,
+      "confusion_matrix": {
+        "labels": [
+          "Low",
+          "Moderate",
+          "High",
+          "Severe"
+        ],
+        "matrix": [
+          [
+            5340,
+            379,
+            0,
+            0
+          ],
+          [
+            260,
+            3418,
+            74,
+            0
+          ],
+          [
+            0,
+            88,
+            1576,
+            214
+          ],
+          [
+            0,
+            0,
+            261,
+            1515
+          ]
+        ]
+      },
+      "per_class": {
+        "Low": {
+          "precision": 0.9536,
+          "recall": 0.9337,
+          "f1_score": 0.9435,
+          "support": 5719
+        },
+        "Moderate": {
+          "precision": 0.8798,
+          "recall": 0.911,
+          "f1_score": 0.8951,
+          "support": 3752
+        },
+        "High": {
+          "precision": 0.8247,
+          "recall": 0.8392,
+          "f1_score": 0.8319,
+          "support": 1878
+        },
+        "Severe": {
+          "precision": 0.8762,
+          "recall": 0.853,
+          "f1_score": 0.8645,
+          "support": 1776
+        }
+      }
+    }
+  },
+  "regression": {
+    "avg_speed_kmph": {
+      "xgboost": {
+        "model": "XGBoost Regressor",
+        "target": "avg_speed_kmph",
+        "mae": 1.0552,
+        "rmse": 1.3246,
+        "r2": 0.9745
+      },
+      "random_forest": {
+        "model": "Random Forest Regressor",
+        "target": "avg_speed_kmph",
+        "mae": 1.0945,
+        "rmse": 1.3768,
+        "r2": 0.9725
+      }
+    },
+    "travel_time_min": {
+      "xgboost": {
+        "model": "XGBoost Regressor",
+        "target": "travel_time_min",
+        "mae": 2.5934,
+        "rmse": 4.5163,
+        "r2": 0.9669
+      },
+      "random_forest": {
+        "model": "Random Forest Regressor",
+        "target": "travel_time_min",
+        "mae": 2.3518,
+        "rmse": 4.3995,
+        "r2": 0.9686
+      }
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "volume_capacity_ratio",
+      "display_name": "Volume / Capacity Ratio",
+      "mean_abs_shap": 3.03841,
+      "importance_pct": 73.69
+    },
+    {
+      "feature": "is_peak_hour",
+      "display_name": "Peak Hour Indicator",
+      "mean_abs_shap": 0.23368,
+      "importance_pct": 5.67
+    },
+    {
+      "feature": "is_weekend_or_holiday",
+      "display_name": "Weekend / Holiday",
+      "mean_abs_shap": 0.19417,
+      "importance_pct": 4.71
+    },
+    {
+      "feature": "traffic_volume_vph",
+      "display_name": "Traffic Volume (vph)",
+      "mean_abs_shap": 0.1575,
+      "importance_pct": 3.82
+    },
+    {
+      "feature": "rainfall_mm",
+      "display_name": "Rainfall (mm)",
+      "mean_abs_shap": 0.06363,
+      "importance_pct": 1.54
+    },
+    {
+      "feature": "hour",
+      "display_name": "Hour of Day",
+      "mean_abs_shap": 0.05984,
+      "importance_pct": 1.45
+    },
+    {
+      "feature": "incident_count",
+      "display_name": "Incident Count",
+      "mean_abs_shap": 0.05947,
+      "importance_pct": 1.44
+    },
+    {
+      "feature": "hist_route_avg_speed",
+      "display_name": "Historical Route Avg Speed",
+      "mean_abs_shap": 0.03479,
+      "importance_pct": 0.84
+    },
+    {
+      "feature": "day_num",
+      "display_name": "Day of Week (0-6)",
+      "mean_abs_shap": 0.03076,
+      "importance_pct": 0.75
+    },
+    {
+      "feature": "hist_origin_severe_rate",
+      "display_name": "Origin Historical Severe Rate",
+      "mean_abs_shap": 0.02877,
+      "importance_pct": 0.7
+    },
+    {
+      "feature": "hist_route_avg_vcr",
+      "display_name": "Historical Route Avg V/C",
+      "mean_abs_shap": 0.02577,
+      "importance_pct": 0.62
+    },
+    {
+      "feature": "free_flow_speed_kmph",
+      "display_name": "Free-Flow Speed (km/h)",
+      "mean_abs_shap": 0.02269,
+      "importance_pct": 0.55
+    },
+    {
+      "feature": "free_flow_time_min",
+      "display_name": "Free-Flow Time (min)",
+      "mean_abs_shap": 0.01761,
+      "importance_pct": 0.43
+    },
+    {
+      "feature": "lanes",
+      "display_name": "Number of Lanes",
+      "mean_abs_shap": 0.01694,
+      "importance_pct": 0.41
+    },
+    {
+      "feature": "roadwork_flag",
+      "display_name": "Roadwork Active",
+      "mean_abs_shap": 0.01643,
+      "importance_pct": 0.4
+    },
+    {
+      "feature": "detour_ratio",
+      "display_name": "Road Detour Ratio",
+      "mean_abs_shap": 0.01596,
+      "importance_pct": 0.39
+    },
+    {
+      "feature": "road_distance_km",
+      "display_name": "Road Distance (km)",
+      "mean_abs_shap": 0.01248,
+      "importance_pct": 0.3
+    },
+    {
+      "feature": "dest_zone_East",
+      "display_name": "Dest Zone: East",
+      "mean_abs_shap": 0.01241,
+      "importance_pct": 0.3
+    },
+    {
+      "feature": "straight_line_km",
+      "display_name": "Straight-Line Distance (km)",
+      "mean_abs_shap": 0.01239,
+      "importance_pct": 0.3
+    },
+    {
+      "feature": "weather_Rain",
+      "display_name": "Weather: Rain",
+      "mean_abs_shap": 0.01082,
+      "importance_pct": 0.26
+    },
+    {
+      "feature": "hour_cos",
+      "display_name": "Time of Day (Cos)",
+      "mean_abs_shap": 0.00998,
+      "importance_pct": 0.24
+    },
+    {
+      "feature": "hour_sin",
+      "display_name": "Time of Day (Sin)",
+      "mean_abs_shap": 0.00782,
+      "importance_pct": 0.19
+    },
+    {
+      "feature": "weather_Overcast",
+      "display_name": "Weather: Overcast",
+      "mean_abs_shap": 0.00642,
+      "importance_pct": 0.16
+    },
+    {
+      "feature": "weather_Clear",
+      "display_name": "Weather: Clear",
+      "mean_abs_shap": 0.00482,
+      "importance_pct": 0.12
+    },
+    {
+      "feature": "dest_zone_North",
+      "display_name": "Dest Zone: North",
+      "mean_abs_shap": 0.00444,
+      "importance_pct": 0.11
+    },
+    {
+      "feature": "road_capacity_vph",
+      "display_name": "Road Capacity (vph)",
+      "mean_abs_shap": 0.0029,
+      "importance_pct": 0.07
+    },
+    {
+      "feature": "is_rainy",
+      "display_name": "Rain Indicator",
+      "mean_abs_shap": 0.00285,
+      "importance_pct": 0.07
+    },
+    {
+      "feature": "dest_zone_South",
+      "display_name": "Dest Zone: South",
+      "mean_abs_shap": 0.00271,
+      "importance_pct": 0.07
+    },
+    {
+      "feature": "origin_zone_North",
+      "display_name": "Origin Zone: North",
+      "mean_abs_shap": 0.00251,
+      "importance_pct": 0.06
+    },
+    {
+      "feature": "dest_zone_Central",
+      "display_name": "Dest Zone: Central",
+      "mean_abs_shap": 0.00236,
+      "importance_pct": 0.06
+    },
+    {
+      "feature": "dest_zone_West",
+      "display_name": "Dest Zone: West",
+      "mean_abs_shap": 0.00236,
+      "importance_pct": 0.06
+    },
+    {
+      "feature": "origin_zone_West",
+      "display_name": "Origin Zone: West",
+      "mean_abs_shap": 0.00231,
+      "importance_pct": 0.06
+    },
+    {
+      "feature": "origin_zone_East",
+      "display_name": "Origin Zone: East",
+      "mean_abs_shap": 0.00214,
+      "importance_pct": 0.05
+    },
+    {
+      "feature": "origin_zone_Central",
+      "display_name": "Origin Zone: Central",
+      "mean_abs_shap": 0.00182,
+      "importance_pct": 0.04
+    },
+    {
+      "feature": "origin_zone_South",
+      "display_name": "Origin Zone: South",
+      "mean_abs_shap": 0.00121,
+      "importance_pct": 0.03
+    },
+    {
+      "feature": "weather_Fog",
+      "display_name": "Weather: Fog",
+      "mean_abs_shap": 0.00114,
+      "importance_pct": 0.03
+    },
+    {
+      "feature": "weather_Windy",
+      "display_name": "Weather: Windy",
+      "mean_abs_shap": 0.00104,
+      "importance_pct": 0.03
+    }
+  ],
+  "actual_vs_predicted_sample": [
+    {
+      "index": 0,
+      "route_id": "R2282",
+      "origin": "Carmelaram",
+      "destination": "HSR Layout",
+      "actual_speed": 11.4,
+      "predicted_speed": 12.31,
+      "actual_travel_time": 45.8,
+      "predicted_travel_time": 42.04
+    },
+    {
+      "index": 1,
+      "route_id": "R1600",
+      "origin": "Indiranagar",
+      "destination": "Yeshwanthpur",
+      "actual_speed": 12.6,
+      "predicted_speed": 12.96,
+      "actual_travel_time": 77.1,
+      "predicted_travel_time": 74.29
+    },
+    {
+      "index": 2,
+      "route_id": "R0683",
+      "origin": "HBR Layout",
+      "destination": "Mahadevapura",
+      "actual_speed": 12.8,
+      "predicted_speed": 14.76,
+      "actual_travel_time": 53.4,
+      "predicted_travel_time": 46.92
+    },
+    {
+      "index": 3,
+      "route_id": "R2781",
+      "origin": "Electronic City",
+      "destination": "Malleshwaram",
+      "actual_speed": 16.6,
+      "predicted_speed": 16.72,
+      "actual_travel_time": 91.1,
+      "predicted_travel_time": 92.52
+    },
+    {
+      "index": 4,
+      "route_id": "R2669",
+      "origin": "Banashankari",
+      "destination": "Nagawara",
+      "actual_speed": 10.1,
+      "predicted_speed": 11.61,
+      "actual_travel_time": 113.5,
+      "predicted_travel_time": 103.05
+    },
+    {
+      "index": 5,
+      "route_id": "R1170",
+      "origin": "Shivajinagar",
+      "destination": "Konanakunte (Kanakapura Rd)",
+      "actual_speed": 16.7,
+      "predicted_speed": 15.7,
+      "actual_travel_time": 58.2,
+      "predicted_travel_time": 61.62
+    },
+    {
+      "index": 6,
+      "route_id": "R2172",
+      "origin": "Varthur",
+      "destination": "Hulimavu",
+      "actual_speed": 36.4,
+      "predicted_speed": 37.06,
+      "actual_travel_time": 34.5,
+      "predicted_travel_time": 34.59
+    },
+    {
+      "index": 7,
+      "route_id": "R3328",
+      "origin": "Nagarbhavi",
+      "destination": "Frazer Town",
+      "actual_speed": 31.0,
+      "predicted_speed": 33.09,
+      "actual_travel_time": 28.3,
+      "predicted_travel_time": 27.45
+    },
+    {
+      "index": 8,
+      "route_id": "R1308",
+      "origin": "Ulsoor",
+      "destination": "Vidyaranyapura",
+      "actual_speed": 34.9,
+      "predicted_speed": 33.3,
+      "actual_travel_time": 28.9,
+      "predicted_travel_time": 30.94
+    },
+    {
+      "index": 9,
+      "route_id": "R1359",
+      "origin": "Frazer Town",
+      "destination": "Hebbal",
+      "actual_speed": 28.7,
+      "predicted_speed": 27.91,
+      "actual_travel_time": 13.2,
+      "predicted_travel_time": 15.3
+    },
+    {
+      "index": 10,
+      "route_id": "R3424",
+      "origin": "Mahalakshmi Layout",
+      "destination": "Hebbal",
+      "actual_speed": 29.7,
+      "predicted_speed": 27.47,
+      "actual_travel_time": 16.4,
+      "predicted_travel_time": 19.19
+    },
+    {
+      "index": 11,
+      "route_id": "R1168",
+      "origin": "Shivajinagar",
+      "destination": "Electronic City",
+      "actual_speed": 36.1,
+      "predicted_speed": 37.61,
+      "actual_travel_time": 37.4,
+      "predicted_travel_time": 36.57
+    },
+    {
+      "index": 12,
+      "route_id": "R2344",
+      "origin": "Koramangala",
+      "destination": "BTM Layout",
+      "actual_speed": 22.2,
+      "predicted_speed": 22.41,
+      "actual_travel_time": 10.5,
+      "predicted_travel_time": 11.66
+    },
+    {
+      "index": 13,
+      "route_id": "R0215",
+      "origin": "Sanjay Nagar",
+      "destination": "Carmelaram",
+      "actual_speed": 38.6,
+      "predicted_speed": 33.08,
+      "actual_travel_time": 44.0,
+      "predicted_travel_time": 51.27
+    },
+    {
+      "index": 14,
+      "route_id": "R3043",
+      "origin": "Begur",
+      "destination": "Whitefield",
+      "actual_speed": 27.9,
+      "predicted_speed": 29.92,
+      "actual_travel_time": 48.4,
+      "predicted_travel_time": 44.94
+    },
+    {
+      "index": 15,
+      "route_id": "R2140",
+      "origin": "Varthur",
+      "destination": "Kempegowda Airport",
+      "actual_speed": 30.9,
+      "predicted_speed": 32.77,
+      "actual_travel_time": 78.1,
+      "predicted_travel_time": 72.69
+    },
+    {
+      "index": 16,
+      "route_id": "R1979",
+      "origin": "Whitefield",
+      "destination": "KR Puram",
+      "actual_speed": 19.6,
+      "predicted_speed": 21.85,
+      "actual_travel_time": 29.4,
+      "predicted_travel_time": 27.14
+    },
+    {
+      "index": 17,
+      "route_id": "R0805",
+      "origin": "Nagawara",
+      "destination": "Carmelaram",
+      "actual_speed": 32.2,
+      "predicted_speed": 31.1,
+      "actual_travel_time": 45.5,
+      "predicted_travel_time": 46.97
+    },
+    {
+      "index": 18,
+      "route_id": "R0457",
+      "origin": "Malleshwaram",
+      "destination": "Silk Board",
+      "actual_speed": 13.2,
+      "predicted_speed": 12.67,
+      "actual_travel_time": 69.5,
+      "predicted_travel_time": 72.55
+    },
+    {
+      "index": 19,
+      "route_id": "R2455",
+      "origin": "JP Nagar",
+      "destination": "Hoodi",
+      "actual_speed": 18.9,
+      "predicted_speed": 19.81,
+      "actual_travel_time": 70.5,
+      "predicted_travel_time": 65.71
+    },
+    {
+      "index": 20,
+      "route_id": "R0325",
+      "origin": "Peenya",
+      "destination": "CV Raman Nagar",
+      "actual_speed": 15.8,
+      "predicted_speed": 15.42,
+      "actual_travel_time": 84.3,
+      "predicted_travel_time": 84.04
+    },
+    {
+      "index": 21,
+      "route_id": "R0243",
+      "origin": "Jalahalli",
+      "destination": "Malleshwaram",
+      "actual_speed": 11.9,
+      "predicted_speed": 11.97,
+      "actual_travel_time": 39.8,
+      "predicted_travel_time": 39.56
+    },
+    {
+      "index": 22,
+      "route_id": "R0275",
+      "origin": "Jalahalli",
+      "destination": "Koramangala",
+      "actual_speed": 19.4,
+      "predicted_speed": 18.48,
+      "actual_travel_time": 60.3,
+      "predicted_travel_time": 64.06
+    },
+    {
+      "index": 23,
+      "route_id": "R2412",
+      "origin": "HSR Layout",
+      "destination": "Kengeri",
+      "actual_speed": 26.5,
+      "predicted_speed": 27.91,
+      "actual_travel_time": 53.9,
+      "predicted_travel_time": 49.84
+    },
+    {
+      "index": 24,
+      "route_id": "R1209",
+      "origin": "Vidhana Soudha",
+      "destination": "HAL Airport Road",
+      "actual_speed": 24.9,
+      "predicted_speed": 24.45,
+      "actual_travel_time": 27.7,
+      "predicted_travel_time": 29.46
+    },
+    {
+      "index": 25,
+      "route_id": "R1757",
+      "origin": "HAL Airport Road",
+      "destination": "Arekere (Bannerghatta Rd)",
+      "actual_speed": 27.4,
+      "predicted_speed": 25.05,
+      "actual_travel_time": 30.0,
+      "predicted_travel_time": 33.3
+    },
+    {
+      "index": 26,
+      "route_id": "R1159",
+      "origin": "Shivajinagar",
+      "destination": "Carmelaram",
+      "actual_speed": 28.8,
+      "predicted_speed": 28.25,
+      "actual_travel_time": 38.1,
+      "predicted_travel_time": 38.79
+    },
+    {
+      "index": 27,
+      "route_id": "R0202",
+      "origin": "Sanjay Nagar",
+      "destination": "City Market",
+      "actual_speed": 23.0,
+      "predicted_speed": 23.96,
+      "actual_travel_time": 29.2,
+      "predicted_travel_time": 28.67
+    },
+    {
+      "index": 28,
+      "route_id": "R0418",
+      "origin": "Malleshwaram",
+      "destination": "Jalahalli",
+      "actual_speed": 24.3,
+      "predicted_speed": 25.82,
+      "actual_travel_time": 19.5,
+      "predicted_travel_time": 19.92
+    },
+    {
+      "index": 29,
+      "route_id": "R2899",
+      "origin": "Konanakunte (Kanakapura Rd)",
+      "destination": "Malleshwaram",
+      "actual_speed": 15.5,
+      "predicted_speed": 14.85,
+      "actual_travel_time": 67.7,
+      "predicted_travel_time": 68.78
+    },
+    {
+      "index": 30,
+      "route_id": "R2128",
+      "origin": "Varthur",
+      "destination": "Sanjay Nagar",
+      "actual_speed": 13.7,
+      "predicted_speed": 14.34,
+      "actual_travel_time": 125.3,
+      "predicted_travel_time": 114.43
+    },
+    {
+      "index": 31,
+      "route_id": "R0224",
+      "origin": "Sanjay Nagar",
+      "destination": "Electronic City",
+      "actual_speed": 20.3,
+      "predicted_speed": 20.19,
+      "actual_travel_time": 93.1,
+      "predicted_travel_time": 91.57
+    },
+    {
+      "index": 32,
+      "route_id": "R2883",
+      "origin": "Hulimavu",
+      "destination": "Begur",
+      "actual_speed": 10.6,
+      "predicted_speed": 10.22,
+      "actual_travel_time": 23.8,
+      "predicted_travel_time": 27.07
+    },
+    {
+      "index": 33,
+      "route_id": "R2289",
+      "origin": "Carmelaram",
+      "destination": "Electronic City",
+      "actual_speed": 19.5,
+      "predicted_speed": 20.37,
+      "actual_travel_time": 36.3,
+      "predicted_travel_time": 35.65
+    },
+    {
+      "index": 34,
+      "route_id": "R2446",
+      "origin": "JP Nagar",
+      "destination": "Lalbagh",
+      "actual_speed": 12.8,
+      "predicted_speed": 13.27,
+      "actual_travel_time": 35.6,
+      "predicted_travel_time": 37.53
+    },
+    {
+      "index": 35,
+      "route_id": "R1795",
+      "origin": "CV Raman Nagar",
+      "destination": "Basavanagudi",
+      "actual_speed": 15.7,
+      "predicted_speed": 16.92,
+      "actual_travel_time": 53.9,
+      "predicted_travel_time": 50.42
+    },
+    {
+      "index": 36,
+      "route_id": "R1758",
+      "origin": "HAL Airport Road",
+      "destination": "Electronic City",
+      "actual_speed": 12.3,
+      "predicted_speed": 12.74,
+      "actual_travel_time": 76.1,
+      "predicted_travel_time": 75.99
+    },
+    {
+      "index": 37,
+      "route_id": "R1954",
+      "origin": "Whitefield",
+      "destination": "Yeshwanthpur",
+      "actual_speed": 14.8,
+      "predicted_speed": 16.39,
+      "actual_travel_time": 124.9,
+      "predicted_travel_time": 109.16
+    },
+    {
+      "index": 38,
+      "route_id": "R0868",
+      "origin": "Thanisandra",
+      "destination": "Jayanagar",
+      "actual_speed": 21.8,
+      "predicted_speed": 21.78,
+      "actual_travel_time": 51.5,
+      "predicted_travel_time": 52.16
+    },
+    {
+      "index": 39,
+      "route_id": "R1366",
+      "origin": "Frazer Town",
+      "destination": "Mathikere",
+      "actual_speed": 11.7,
+      "predicted_speed": 11.68,
+      "actual_travel_time": 44.6,
+      "predicted_travel_time": 47.55
+    },
+    {
+      "index": 40,
+      "route_id": "R1924",
+      "origin": "Marathahalli",
+      "destination": "Varthur",
+      "actual_speed": 9.9,
+      "predicted_speed": 9.58,
+      "actual_travel_time": 40.6,
+      "predicted_travel_time": 43.96
+    },
+    {
+      "index": 41,
+      "route_id": "R0731",
+      "origin": "Banaswadi",
+      "destination": "Frazer Town",
+      "actual_speed": 28.7,
+      "predicted_speed": 27.71,
+      "actual_travel_time": 14.0,
+      "predicted_travel_time": 16.01
+    },
+    {
+      "index": 42,
+      "route_id": "R1572",
+      "origin": "Lalbagh",
+      "destination": "Carmelaram",
+      "actual_speed": 33.9,
+      "predicted_speed": 34.91,
+      "actual_travel_time": 34.3,
+      "predicted_travel_time": 33.73
+    },
+    {
+      "index": 43,
+      "route_id": "R2233",
+      "origin": "Bellandur",
+      "destination": "Uttarahalli",
+      "actual_speed": 35.8,
+      "predicted_speed": 35.57,
+      "actual_travel_time": 31.7,
+      "predicted_travel_time": 32.55
+    },
+    {
+      "index": 44,
+      "route_id": "R0411",
+      "origin": "Yeshwanthpur",
+      "destination": "Basaveshwara Nagar",
+      "actual_speed": 28.6,
+      "predicted_speed": 29.93,
+      "actual_travel_time": 13.6,
+      "predicted_travel_time": 14.73
+    },
+    {
+      "index": 45,
+      "route_id": "R3327",
+      "origin": "Nagarbhavi",
+      "destination": "Ulsoor",
+      "actual_speed": 31.6,
+      "predicted_speed": 32.52,
+      "actual_travel_time": 32.1,
+      "predicted_travel_time": 32.03
+    },
+    {
+      "index": 46,
+      "route_id": "R0198",
+      "origin": "Sanjay Nagar",
+      "destination": "Richmond Circle",
+      "actual_speed": 26.4,
+      "predicted_speed": 26.19,
+      "actual_travel_time": 25.5,
+      "predicted_travel_time": 27.04
+    },
+    {
+      "index": 47,
+      "route_id": "R1739",
+      "origin": "HAL Airport Road",
+      "destination": "Indiranagar",
+      "actual_speed": 25.0,
+      "predicted_speed": 24.5,
+      "actual_travel_time": 11.3,
+      "predicted_travel_time": 12.75
+    },
+    {
+      "index": 48,
+      "route_id": "R0742",
+      "origin": "Banaswadi",
+      "destination": "Mahadevapura",
+      "actual_speed": 24.5,
+      "predicted_speed": 23.77,
+      "actual_travel_time": 16.7,
+      "predicted_travel_time": 18.54
+    },
+    {
+      "index": 49,
+      "route_id": "R1154",
+      "origin": "Shivajinagar",
+      "destination": "Whitefield",
+      "actual_speed": 27.6,
+      "predicted_speed": 31.12,
+      "actual_travel_time": 43.0,
+      "predicted_travel_time": 39.59
+    },
+    {
+      "index": 50,
+      "route_id": "R2381",
+      "origin": "HSR Layout",
+      "destination": "Vidhana Soudha",
+      "actual_speed": 26.9,
+      "predicted_speed": 25.53,
+      "actual_travel_time": 29.2,
+      "predicted_travel_time": 31.51
+    },
+    {
+      "index": 51,
+      "route_id": "R2638",
+      "origin": "Silk Board",
+      "destination": "JP Nagar",
+      "actual_speed": 23.0,
+      "predicted_speed": 23.59,
+      "actual_travel_time": 16.2,
+      "predicted_travel_time": 16.5
+    },
+    {
+      "index": 52,
+      "route_id": "R0881",
+      "origin": "Thanisandra",
+      "destination": "Rajarajeshwari Nagar",
+      "actual_speed": 10.9,
+      "predicted_speed": 12.86,
+      "actual_travel_time": 129.9,
+      "predicted_travel_time": 105.09
+    },
+    {
+      "index": 53,
+      "route_id": "R0131",
+      "origin": "RT Nagar",
+      "destination": "Nagawara",
+      "actual_speed": 8.5,
+      "predicted_speed": 9.57,
+      "actual_travel_time": 37.4,
+      "predicted_travel_time": 34.57
+    },
+    {
+      "index": 54,
+      "route_id": "R1733",
+      "origin": "HAL Airport Road",
+      "destination": "Richmond Circle",
+      "actual_speed": 14.2,
+      "predicted_speed": 13.53,
+      "actual_travel_time": 37.2,
+      "predicted_travel_time": 40.01
+    },
+    {
+      "index": 55,
+      "route_id": "R1390",
+      "origin": "Frazer Town",
+      "destination": "Whitefield",
+      "actual_speed": 14.4,
+      "predicted_speed": 12.25,
+      "actual_travel_time": 82.9,
+      "predicted_travel_time": 101.24
+    },
+    {
+      "index": 56,
+      "route_id": "R0977",
+      "origin": "Sadashivanagar",
+      "destination": "Whitefield",
+      "actual_speed": 10.3,
+      "predicted_speed": 11.98,
+      "actual_travel_time": 134.6,
+      "predicted_travel_time": 115.75
+    },
+    {
+      "index": 57,
+      "route_id": "R2827",
+      "origin": "Electronic City",
+      "destination": "Vijayanagar",
+      "actual_speed": 27.1,
+      "predicted_speed": 26.05,
+      "actual_travel_time": 54.5,
+      "predicted_travel_time": 57.14
+    },
+    {
+      "index": 58,
+      "route_id": "R2842",
+      "origin": "Hulimavu",
+      "destination": "Vidyaranyapura",
+      "actual_speed": 33.6,
+      "predicted_speed": 34.5,
+      "actual_travel_time": 54.6,
+      "predicted_travel_time": 53.41
+    },
+    {
+      "index": 59,
+      "route_id": "R3141",
+      "origin": "Rajajinagar",
+      "destination": "Nagawara",
+      "actual_speed": 25.9,
+      "predicted_speed": 24.5,
+      "actual_travel_time": 27.1,
+      "predicted_travel_time": 30.33
+    },
+    {
+      "index": 60,
+      "route_id": "R0883",
+      "origin": "Thanisandra",
+      "destination": "Basaveshwara Nagar",
+      "actual_speed": 26.4,
+      "predicted_speed": 27.36,
+      "actual_travel_time": 37.0,
+      "predicted_travel_time": 36.77
+    },
+    {
+      "index": 61,
+      "route_id": "R2375",
+      "origin": "HSR Layout",
+      "destination": "Thanisandra",
+      "actual_speed": 29.2,
+      "predicted_speed": 29.88,
+      "actual_travel_time": 42.3,
+      "predicted_travel_time": 41.68
+    },
+    {
+      "index": 62,
+      "route_id": "R1142",
+      "origin": "Shivajinagar",
+      "destination": "Richmond Circle",
+      "actual_speed": 25.2,
+      "predicted_speed": 23.77,
+      "actual_travel_time": 8.1,
+      "predicted_travel_time": 10.37
+    },
+    {
+      "index": 63,
+      "route_id": "R0684",
+      "origin": "HBR Layout",
+      "destination": "Hoodi",
+      "actual_speed": 14.5,
+      "predicted_speed": 11.72,
+      "actual_travel_time": 56.3,
+      "predicted_travel_time": 67.31
+    },
+    {
+      "index": 64,
+      "route_id": "R0805",
+      "origin": "Nagawara",
+      "destination": "Carmelaram",
+      "actual_speed": 11.1,
+      "predicted_speed": 14.35,
+      "actual_travel_time": 131.9,
+      "predicted_travel_time": 98.91
+    },
+    {
+      "index": 65,
+      "route_id": "R1085",
+      "origin": "MG Road",
+      "destination": "Frazer Town",
+      "actual_speed": 8.3,
+      "predicted_speed": 10.87,
+      "actual_travel_time": 27.5,
+      "predicted_travel_time": 24.33
+    },
+    {
+      "index": 66,
+      "route_id": "R3433",
+      "origin": "Mahalakshmi Layout",
+      "destination": "Kalyan Nagar",
+      "actual_speed": 14.7,
+      "predicted_speed": 13.49,
+      "actual_travel_time": 57.1,
+      "predicted_travel_time": 63.43
+    },
+    {
+      "index": 67,
+      "route_id": "R2307",
+      "origin": "Koramangala",
+      "destination": "Peenya",
+      "actual_speed": 17.1,
+      "predicted_speed": 15.32,
+      "actual_travel_time": 67.0,
+      "predicted_travel_time": 75.23
+    },
+    {
+      "index": 68,
+      "route_id": "R1469",
+      "origin": "Basavanagudi",
+      "destination": "Rajajinagar",
+      "actual_speed": 14.1,
+      "predicted_speed": 14.7,
+      "actual_travel_time": 33.2,
+      "predicted_travel_time": 33.76
+    },
+    {
+      "index": 69,
+      "route_id": "R1797",
+      "origin": "CV Raman Nagar",
+      "destination": "Lalbagh",
+      "actual_speed": 12.6,
+      "predicted_speed": 12.29,
+      "actual_travel_time": 59.5,
+      "predicted_travel_time": 64.69
+    },
+    {
+      "index": 70,
+      "route_id": "R1026",
+      "origin": "Majestic",
+      "destination": "Frazer Town",
+      "actual_speed": 11.9,
+      "predicted_speed": 11.65,
+      "actual_travel_time": 31.8,
+      "predicted_travel_time": 35.6
+    },
+    {
+      "index": 71,
+      "route_id": "R2660",
+      "origin": "Banashankari",
+      "destination": "Jalahalli",
+      "actual_speed": 14.4,
+      "predicted_speed": 13.72,
+      "actual_travel_time": 76.2,
+      "predicted_travel_time": 81.93
+    },
+    {
+      "index": 72,
+      "route_id": "R0427",
+      "origin": "Malleshwaram",
+      "destination": "Thanisandra",
+      "actual_speed": 14.3,
+      "predicted_speed": 13.11,
+      "actual_travel_time": 52.9,
+      "predicted_travel_time": 58.7
+    },
+    {
+      "index": 73,
+      "route_id": "R1082",
+      "origin": "MG Road",
+      "destination": "Vidhana Soudha",
+      "actual_speed": 11.4,
+      "predicted_speed": 11.54,
+      "actual_travel_time": 14.2,
+      "predicted_travel_time": 16.14
+    },
+    {
+      "index": 74,
+      "route_id": "R2463",
+      "origin": "JP Nagar",
+      "destination": "Silk Board",
+      "actual_speed": 14.1,
+      "predicted_speed": 14.96,
+      "actual_travel_time": 26.4,
+      "predicted_travel_time": 25.95
+    },
+    {
+      "index": 75,
+      "route_id": "R2634",
+      "origin": "Silk Board",
+      "destination": "Bellandur",
+      "actual_speed": 26.9,
+      "predicted_speed": 27.81,
+      "actual_travel_time": 18.1,
+      "predicted_travel_time": 18.8
+    },
+    {
+      "index": 76,
+      "route_id": "R2383",
+      "origin": "HSR Layout",
+      "destination": "Ulsoor",
+      "actual_speed": 35.4,
+      "predicted_speed": 32.87,
+      "actual_travel_time": 17.3,
+      "predicted_travel_time": 20.13
+    },
+    {
+      "index": 77,
+      "route_id": "R0395",
+      "origin": "Yeshwanthpur",
+      "destination": "JP Nagar",
+      "actual_speed": 35.2,
+      "predicted_speed": 36.85,
+      "actual_travel_time": 33.8,
+      "predicted_travel_time": 32.91
+    },
+    {
+      "index": 78,
+      "route_id": "R1342",
+      "origin": "Ulsoor",
+      "destination": "Silk Board",
+      "actual_speed": 27.9,
+      "predicted_speed": 28.53,
+      "actual_travel_time": 19.6,
+      "predicted_travel_time": 20.2
+    },
+    {
+      "index": 79,
+      "route_id": "R0988",
+      "origin": "Sadashivanagar",
+      "destination": "Silk Board",
+      "actual_speed": 35.5,
+      "predicted_speed": 36.07,
+      "actual_travel_time": 23.3,
+      "predicted_travel_time": 24.31
+    },
+    {
+      "index": 80,
+      "route_id": "R3195",
+      "origin": "Vijayanagar",
+      "destination": "Mathikere",
+      "actual_speed": 34.9,
+      "predicted_speed": 32.75,
+      "actual_travel_time": 18.2,
+      "predicted_travel_time": 20.67
+    },
+    {
+      "index": 81,
+      "route_id": "R2221",
+      "origin": "Bellandur",
+      "destination": "Carmelaram",
+      "actual_speed": 29.9,
+      "predicted_speed": 30.19,
+      "actual_travel_time": 13.4,
+      "predicted_travel_time": 15.29
+    },
+    {
+      "index": 82,
+      "route_id": "R2399",
+      "origin": "HSR Layout",
+      "destination": "Carmelaram",
+      "actual_speed": 27.3,
+      "predicted_speed": 28.39,
+      "actual_travel_time": 19.1,
+      "predicted_travel_time": 19.7
+    },
+    {
+      "index": 83,
+      "route_id": "R3277",
+      "origin": "Rajarajeshwari Nagar",
+      "destination": "KR Puram",
+      "actual_speed": 40.7,
+      "predicted_speed": 38.41,
+      "actual_travel_time": 38.9,
+      "predicted_travel_time": 41.88
+    },
+    {
+      "index": 84,
+      "route_id": "R1880",
+      "origin": "KR Puram",
+      "destination": "Begur",
+      "actual_speed": 33.1,
+      "predicted_speed": 34.75,
+      "actual_travel_time": 40.8,
+      "predicted_travel_time": 39.15
+    },
+    {
+      "index": 85,
+      "route_id": "R2239",
+      "origin": "Bellandur",
+      "destination": "Nagarbhavi",
+      "actual_speed": 35.9,
+      "predicted_speed": 34.09,
+      "actual_travel_time": 41.8,
+      "predicted_travel_time": 43.96
+    },
+    {
+      "index": 86,
+      "route_id": "R1244",
+      "origin": "Richmond Circle",
+      "destination": "Jalahalli",
+      "actual_speed": 28.2,
+      "predicted_speed": 27.62,
+      "actual_travel_time": 30.2,
+      "predicted_travel_time": 30.94
+    },
+    {
+      "index": 87,
+      "route_id": "R2487",
+      "origin": "Jayanagar",
+      "destination": "Mathikere",
+      "actual_speed": 22.4,
+      "predicted_speed": 23.04,
+      "actual_travel_time": 40.2,
+      "predicted_travel_time": 39.19
+    },
+    {
+      "index": 88,
+      "route_id": "R1280",
+      "origin": "Richmond Circle",
+      "destination": "JP Nagar",
+      "actual_speed": 23.7,
+      "predicted_speed": 21.17,
+      "actual_travel_time": 22.8,
+      "predicted_travel_time": 26.2
+    },
+    {
+      "index": 89,
+      "route_id": "R2423",
+      "origin": "JP Nagar",
+      "destination": "Sanjay Nagar",
+      "actual_speed": 27.7,
+      "predicted_speed": 27.79,
+      "actual_travel_time": 40.5,
+      "predicted_travel_time": 40.16
+    },
+    {
+      "index": 90,
+      "route_id": "R2815",
+      "origin": "Electronic City",
+      "destination": "JP Nagar",
+      "actual_speed": 23.9,
+      "predicted_speed": 23.13,
+      "actual_travel_time": 33.9,
+      "predicted_travel_time": 35.32
+    },
+    {
+      "index": 91,
+      "route_id": "R2866",
+      "origin": "Hulimavu",
+      "destination": "Whitefield",
+      "actual_speed": 23.8,
+      "predicted_speed": 24.15,
+      "actual_travel_time": 65.0,
+      "predicted_travel_time": 60.66
+    },
+    {
+      "index": 92,
+      "route_id": "R1355",
+      "origin": "Ulsoor",
+      "destination": "Basaveshwara Nagar",
+      "actual_speed": 31.6,
+      "predicted_speed": 31.78,
+      "actual_travel_time": 23.7,
+      "predicted_travel_time": 24.42
+    },
+    {
+      "index": 93,
+      "route_id": "R1464",
+      "origin": "Basavanagudi",
+      "destination": "Hulimavu",
+      "actual_speed": 28.3,
+      "predicted_speed": 28.75,
+      "actual_travel_time": 20.8,
+      "predicted_travel_time": 21.84
+    },
+    {
+      "index": 94,
+      "route_id": "R2713",
+      "origin": "Banashankari",
+      "destination": "Mahalakshmi Layout",
+      "actual_speed": 28.1,
+      "predicted_speed": 27.15,
+      "actual_travel_time": 26.0,
+      "predicted_travel_time": 27.18
+    },
+    {
+      "index": 95,
+      "route_id": "R2314",
+      "origin": "Koramangala",
+      "destination": "Banaswadi",
+      "actual_speed": 29.5,
+      "predicted_speed": 32.85,
+      "actual_travel_time": 23.8,
+      "predicted_travel_time": 23.04
+    },
+    {
+      "index": 96,
+      "route_id": "R0190",
+      "origin": "Sanjay Nagar",
+      "destination": "Nagawara",
+      "actual_speed": 28.7,
+      "predicted_speed": 29.23,
+      "actual_travel_time": 13.8,
+      "predicted_travel_time": 15.22
+    },
+    {
+      "index": 97,
+      "route_id": "R1479",
+      "origin": "City Market",
+      "destination": "Sanjay Nagar",
+      "actual_speed": 29.1,
+      "predicted_speed": 30.02,
+      "actual_travel_time": 23.1,
+      "predicted_travel_time": 23.54
+    },
+    {
+      "index": 98,
+      "route_id": "R1680",
+      "origin": "Domlur",
+      "destination": "Indiranagar",
+      "actual_speed": 20.0,
+      "predicted_speed": 20.72,
+      "actual_travel_time": 8.4,
+      "predicted_travel_time": 10.02
+    },
+    {
+      "index": 99,
+      "route_id": "R3311",
+      "origin": "Nagarbhavi",
+      "destination": "Yeshwanthpur",
+      "actual_speed": 19.7,
+      "predicted_speed": 21.7,
+      "actual_travel_time": 33.8,
+      "predicted_travel_time": 31.49
+    },
+    {
+      "index": 100,
+      "route_id": "R0168",
+      "origin": "RT Nagar",
+      "destination": "Uttarahalli",
+      "actual_speed": 31.0,
+      "predicted_speed": 31.03,
+      "actual_travel_time": 37.7,
+      "predicted_travel_time": 38.78
+    },
+    {
+      "index": 101,
+      "route_id": "R1011",
+      "origin": "Majestic",
+      "destination": "Malleshwaram",
+      "actual_speed": 23.9,
+      "predicted_speed": 23.19,
+      "actual_travel_time": 11.8,
+      "predicted_travel_time": 14.22
+    },
+    {
+      "index": 102,
+      "route_id": "R0179",
+      "origin": "Sanjay Nagar",
+      "destination": "Hebbal",
+      "actual_speed": 19.0,
+      "predicted_speed": 19.56,
+      "actual_travel_time": 11.7,
+      "predicted_travel_time": 12.49
+    },
+    {
+      "index": 103,
+      "route_id": "R1522",
+      "origin": "City Market",
+      "destination": "Electronic City",
+      "actual_speed": 29.7,
+      "predicted_speed": 29.76,
+      "actual_travel_time": 41.0,
+      "predicted_travel_time": 41.21
+    },
+    {
+      "index": 104,
+      "route_id": "R0849",
+      "origin": "Thanisandra",
+      "destination": "Frazer Town",
+      "actual_speed": 25.8,
+      "predicted_speed": 25.8,
+      "actual_travel_time": 19.1,
+      "predicted_travel_time": 21.22
+    },
+    {
+      "index": 105,
+      "route_id": "R1083",
+      "origin": "MG Road",
+      "destination": "Richmond Circle",
+      "actual_speed": 17.6,
+      "predicted_speed": 16.83,
+      "actual_travel_time": 7.5,
+      "predicted_travel_time": 9.86
+    },
+    {
+      "index": 106,
+      "route_id": "R0852",
+      "origin": "Thanisandra",
+      "destination": "Lalbagh",
+      "actual_speed": 25.0,
+      "predicted_speed": 24.75,
+      "actual_travel_time": 41.0,
+      "predicted_travel_time": 41.42
+    },
+    {
+      "index": 107,
+      "route_id": "R2011",
+      "origin": "Mahadevapura",
+      "destination": "Jalahalli",
+      "actual_speed": 31.6,
+      "predicted_speed": 29.51,
+      "actual_travel_time": 43.7,
+      "predicted_travel_time": 46.84
+    },
+    {
+      "index": 108,
+      "route_id": "R3338",
+      "origin": "Nagarbhavi",
+      "destination": "Whitefield",
+      "actual_speed": 30.1,
+      "predicted_speed": 28.76,
+      "actual_travel_time": 65.0,
+      "predicted_travel_time": 65.29
+    },
+    {
+      "index": 109,
+      "route_id": "R2135",
+      "origin": "Varthur",
+      "destination": "Kalyan Nagar",
+      "actual_speed": 32.2,
+      "predicted_speed": 32.56,
+      "actual_travel_time": 36.5,
+      "predicted_travel_time": 36.77
+    },
+    {
+      "index": 110,
+      "route_id": "R2115",
+      "origin": "Hoodi",
+      "destination": "Uttarahalli",
+      "actual_speed": 42.8,
+      "predicted_speed": 41.59,
+      "actual_travel_time": 38.0,
+      "predicted_travel_time": 39.99
+    },
+    {
+      "index": 111,
+      "route_id": "R0020",
+      "origin": "Yelahanka",
+      "destination": "Vidhana Soudha",
+      "actual_speed": 38.0,
+      "predicted_speed": 36.77,
+      "actual_travel_time": 29.4,
+      "predicted_travel_time": 31.74
+    },
+    {
+      "index": 112,
+      "route_id": "R1123",
+      "origin": "Shivajinagar",
+      "destination": "Hebbal",
+      "actual_speed": 31.8,
+      "predicted_speed": 33.99,
+      "actual_travel_time": 14.5,
+      "predicted_travel_time": 15.82
+    },
+    {
+      "index": 113,
+      "route_id": "R2994",
+      "origin": "Uttarahalli",
+      "destination": "BTM Layout",
+      "actual_speed": 33.6,
+      "predicted_speed": 32.62,
+      "actual_travel_time": 17.7,
+      "predicted_travel_time": 19.65
+    },
+    {
+      "index": 114,
+      "route_id": "R1604",
+      "origin": "Indiranagar",
+      "destination": "Kalyan Nagar",
+      "actual_speed": 28.8,
+      "predicted_speed": 29.5,
+      "actual_travel_time": 13.1,
+      "predicted_travel_time": 14.54
+    },
+    {
+      "index": 115,
+      "route_id": "R3455",
+      "origin": "Mahalakshmi Layout",
+      "destination": "Marathahalli",
+      "actual_speed": 41.2,
+      "predicted_speed": 39.66,
+      "actual_travel_time": 32.9,
+      "predicted_travel_time": 35.84
+    },
+    {
+      "index": 116,
+      "route_id": "R0001",
+      "origin": "Yelahanka",
+      "destination": "Hebbal",
+      "actual_speed": 29.9,
+      "predicted_speed": 32.32,
+      "actual_travel_time": 19.1,
+      "predicted_travel_time": 18.73
+    },
+    {
+      "index": 117,
+      "route_id": "R3130",
+      "origin": "Rajajinagar",
+      "destination": "RT Nagar",
+      "actual_speed": 29.7,
+      "predicted_speed": 28.74,
+      "actual_travel_time": 15.6,
+      "predicted_travel_time": 17.37
+    },
+    {
+      "index": 118,
+      "route_id": "R0295",
+      "origin": "Jalahalli",
+      "destination": "Nandini Layout",
+      "actual_speed": 26.1,
+      "predicted_speed": 26.76,
+      "actual_travel_time": 14.7,
+      "predicted_travel_time": 15.58
+    },
+    {
+      "index": 119,
+      "route_id": "R0498",
+      "origin": "Mathikere",
+      "destination": "Lalbagh",
+      "actual_speed": 32.8,
+      "predicted_speed": 32.3,
+      "actual_travel_time": 22.7,
+      "predicted_travel_time": 24.38
+    },
+    {
+      "index": 120,
+      "route_id": "R2289",
+      "origin": "Carmelaram",
+      "destination": "Electronic City",
+      "actual_speed": 23.7,
+      "predicted_speed": 22.96,
+      "actual_travel_time": 29.9,
+      "predicted_travel_time": 31.63
+    },
+    {
+      "index": 121,
+      "route_id": "R1730",
+      "origin": "HAL Airport Road",
+      "destination": "MG Road",
+      "actual_speed": 16.7,
+      "predicted_speed": 18.87,
+      "actual_travel_time": 32.0,
+      "predicted_travel_time": 29.55
+    },
+    {
+      "index": 122,
+      "route_id": "R2980",
+      "origin": "Uttarahalli",
+      "destination": "HAL Airport Road",
+      "actual_speed": 25.3,
+      "predicted_speed": 26.74,
+      "actual_travel_time": 48.9,
+      "predicted_travel_time": 45.93
+    },
+    {
+      "index": 123,
+      "route_id": "R1009",
+      "origin": "Majestic",
+      "destination": "Peenya",
+      "actual_speed": 20.9,
+      "predicted_speed": 21.73,
+      "actual_travel_time": 31.6,
+      "predicted_travel_time": 30.84
+    },
+    {
+      "index": 124,
+      "route_id": "R3291",
+      "origin": "Rajarajeshwari Nagar",
+      "destination": "Banashankari",
+      "actual_speed": 17.1,
+      "predicted_speed": 17.77,
+      "actual_travel_time": 18.6,
+      "predicted_travel_time": 18.73
+    },
+    {
+      "index": 125,
+      "route_id": "R2983",
+      "origin": "Uttarahalli",
+      "destination": "Marathahalli",
+      "actual_speed": 23.4,
+      "predicted_speed": 23.28,
+      "actual_travel_time": 63.6,
+      "predicted_travel_time": 62.37
+    },
+    {
+      "index": 126,
+      "route_id": "R1989",
+      "origin": "Whitefield",
+      "destination": "Jayanagar",
+      "actual_speed": 44.5,
+      "predicted_speed": 40.91,
+      "actual_travel_time": 32.5,
+      "predicted_travel_time": 37.27
+    },
+    {
+      "index": 127,
+      "route_id": "R2736",
+      "origin": "Arekere (Bannerghatta Rd)",
+      "destination": "Richmond Circle",
+      "actual_speed": 25.8,
+      "predicted_speed": 26.44,
+      "actual_travel_time": 25.3,
+      "predicted_travel_time": 25.54
+    },
+    {
+      "index": 128,
+      "route_id": "R0685",
+      "origin": "HBR Layout",
+      "destination": "Varthur",
+      "actual_speed": 36.2,
+      "predicted_speed": 34.15,
+      "actual_travel_time": 36.6,
+      "predicted_travel_time": 39.53
+    },
+    {
+      "index": 129,
+      "route_id": "R1442",
+      "origin": "Basavanagudi",
+      "destination": "Lalbagh",
+      "actual_speed": 28.1,
+      "predicted_speed": 25.44,
+      "actual_travel_time": 4.9,
+      "predicted_travel_time": 7.43
+    },
+    {
+      "index": 130,
+      "route_id": "R2185",
+      "origin": "Bellandur",
+      "destination": "Hebbal",
+      "actual_speed": 34.6,
+      "predicted_speed": 33.29,
+      "actual_travel_time": 32.4,
+      "predicted_travel_time": 34.17
+    },
+    {
+      "index": 131,
+      "route_id": "R0052",
+      "origin": "Yelahanka",
+      "destination": "Kengeri",
+      "actual_speed": 38.3,
+      "predicted_speed": 38.9,
+      "actual_travel_time": 49.7,
+      "predicted_travel_time": 49.01
+    },
+    {
+      "index": 132,
+      "route_id": "R3450",
+      "origin": "Mahalakshmi Layout",
+      "destination": "Indiranagar",
+      "actual_speed": 26.7,
+      "predicted_speed": 27.01,
+      "actual_travel_time": 32.4,
+      "predicted_travel_time": 31.82
+    },
+    {
+      "index": 133,
+      "route_id": "R3499",
+      "origin": "Nandini Layout",
+      "destination": "Majestic",
+      "actual_speed": 23.4,
+      "predicted_speed": 23.44,
+      "actual_travel_time": 19.0,
+      "predicted_travel_time": 20.11
+    },
+    {
+      "index": 134,
+      "route_id": "R2765",
+      "origin": "Arekere (Bannerghatta Rd)",
+      "destination": "Begur",
+      "actual_speed": 21.3,
+      "predicted_speed": 22.74,
+      "actual_travel_time": 14.6,
+      "predicted_travel_time": 15.18
+    },
+    {
+      "index": 135,
+      "route_id": "R1235",
+      "origin": "Vidhana Soudha",
+      "destination": "Rajarajeshwari Nagar",
+      "actual_speed": 23.3,
+      "predicted_speed": 22.07,
+      "actual_travel_time": 35.3,
+      "predicted_travel_time": 37.88
+    },
+    {
+      "index": 136,
+      "route_id": "R1586",
+      "origin": "Lalbagh",
+      "destination": "Kengeri",
+      "actual_speed": 25.5,
+      "predicted_speed": 26.31,
+      "actual_travel_time": 34.6,
+      "predicted_travel_time": 33.92
+    },
+    {
+      "index": 137,
+      "route_id": "R1491",
+      "origin": "City Market",
+      "destination": "Kempegowda Airport",
+      "actual_speed": 31.1,
+      "predicted_speed": 32.31,
+      "actual_travel_time": 73.5,
+      "predicted_travel_time": 68.44
+    },
+    {
+      "index": 138,
+      "route_id": "R3153",
+      "origin": "Rajajinagar",
+      "destination": "City Market",
+      "actual_speed": 22.1,
+      "predicted_speed": 22.0,
+      "actual_travel_time": 15.5,
+      "predicted_travel_time": 17.58
+    },
+    {
+      "index": 139,
+      "route_id": "R2382",
+      "origin": "HSR Layout",
+      "destination": "Richmond Circle",
+      "actual_speed": 23.9,
+      "predicted_speed": 23.74,
+      "actual_travel_time": 26.9,
+      "predicted_travel_time": 28.23
+    },
+    {
+      "index": 140,
+      "route_id": "R1375",
+      "origin": "Frazer Town",
+      "destination": "Majestic",
+      "actual_speed": 18.4,
+      "predicted_speed": 17.96,
+      "actual_travel_time": 20.5,
+      "predicted_travel_time": 22.53
+    },
+    {
+      "index": 141,
+      "route_id": "R1340",
+      "origin": "Ulsoor",
+      "destination": "Jayanagar",
+      "actual_speed": 22.0,
+      "predicted_speed": 22.41,
+      "actual_travel_time": 24.5,
+      "predicted_travel_time": 24.94
+    },
+    {
+      "index": 142,
+      "route_id": "R0114",
+      "origin": "Hebbal",
+      "destination": "Rajarajeshwari Nagar",
+      "actual_speed": 28.1,
+      "predicted_speed": 28.43,
+      "actual_travel_time": 39.9,
+      "predicted_travel_time": 40.0
+    },
+    {
+      "index": 143,
+      "route_id": "R3374",
+      "origin": "Basaveshwara Nagar",
+      "destination": "Kalyan Nagar",
+      "actual_speed": 21.6,
+      "predicted_speed": 20.31,
+      "actual_travel_time": 42.8,
+      "predicted_travel_time": 44.08
+    },
+    {
+      "index": 144,
+      "route_id": "R1847",
+      "origin": "KR Puram",
+      "destination": "Majestic",
+      "actual_speed": 34.5,
+      "predicted_speed": 34.84,
+      "actual_travel_time": 33.0,
+      "predicted_travel_time": 33.77
+    },
+    {
+      "index": 145,
+      "route_id": "R2221",
+      "origin": "Bellandur",
+      "destination": "Carmelaram",
+      "actual_speed": 31.7,
+      "predicted_speed": 31.7,
+      "actual_travel_time": 12.7,
+      "predicted_travel_time": 15.11
+    },
+    {
+      "index": 146,
+      "route_id": "R3051",
+      "origin": "Begur",
+      "destination": "JP Nagar",
+      "actual_speed": 33.1,
+      "predicted_speed": 32.97,
+      "actual_travel_time": 14.0,
+      "predicted_travel_time": 15.89
+    },
+    {
+      "index": 147,
+      "route_id": "R0385",
+      "origin": "Yeshwanthpur",
+      "destination": "KR Puram",
+      "actual_speed": 37.8,
+      "predicted_speed": 37.69,
+      "actual_travel_time": 35.1,
+      "predicted_travel_time": 35.82
+    },
+    {
+      "index": 148,
+      "route_id": "R0822",
+      "origin": "Nagawara",
+      "destination": "Rajarajeshwari Nagar",
+      "actual_speed": 33.9,
+      "predicted_speed": 34.89,
+      "actual_travel_time": 38.4,
+      "predicted_travel_time": 38.51
+    },
+    {
+      "index": 149,
+      "route_id": "R0218",
+      "origin": "Sanjay Nagar",
+      "destination": "JP Nagar",
+      "actual_speed": 35.2,
+      "predicted_speed": 35.73,
+      "actual_travel_time": 31.9,
+      "predicted_travel_time": 32.86
+    }
+  ]
+}
